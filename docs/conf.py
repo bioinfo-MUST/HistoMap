@@ -38,9 +38,9 @@ autodoc_default_options = {
 
 # Theme settings
 html_theme = 'sphinx_rtd_theme'
-html_static_path = ['_static']
+html_static_path = ['static']
 html_css_files = ['custom.css']
-html_logo = '../figures/logo.png'
+html_logo = '../figures/logo.svg'
 html_theme_options = {
     'logo_only': False,
     'display_version': True,

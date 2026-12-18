@@ -17,3 +17,8 @@ build/
 
 
 .DS_Store
+
+# Public datasets and generated files (see data/README.md)
+data/raw/
+data/derived/*
+!data/derived/.gitkeep

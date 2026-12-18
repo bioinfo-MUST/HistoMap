@@ -1,7 +1,7 @@
 HistoMapTx Modules
 =================
 
-.. automodule:: histomap
+.. automodule:: histomaptx
    :members:
    :undoc-members:
    :show-inheritance:
@@ -9,7 +9,7 @@ HistoMapTx Modules
 Core Classes
 -----------
 
-.. autoclass:: histomap.HistoMap
+.. autoclass:: histomaptx.HistoMap
    :members:
    :undoc-members:
    :show-inheritance:
@@ -17,7 +17,7 @@ Core Classes
 Visualization Functions
 ---------------------
 
-.. automodule:: histomap.visualization
+.. automodule:: histomaptx.visualization
    :members:
    :undoc-members:
    :show-inheritance:
@@ -25,7 +25,7 @@ Visualization Functions
 Utilities
 --------
 
-.. automodule:: histomap.utils
+.. automodule:: histomaptx.histomap_utils
    :members:
    :undoc-members:
    :show-inheritance:

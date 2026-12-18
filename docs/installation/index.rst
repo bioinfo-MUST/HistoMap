@@ -74,7 +74,8 @@ To verify HistoMapTx is correctly installed, run:
 
 .. code-block:: python
 
-   import histomap
-   print(histomap.__version__)
+   import histomaptx
+   from importlib.metadata import version
+   print(version("histomaptx"))
 
 If this runs without errors, your installation is successful.

@@ -37,6 +37,8 @@ histo = hm.HistoMap("annotations.geojson", visium_spatial_data, '/path/to/image.
 
 ```
 
+Spaces in annotation names are replaced with underscores, so `Immune cells` in QuPath becomes `Immune_cells`. The examples below assume a file with three annotations: `Tumor`, `Stroma` and `Immune_cells`. Lists of colors and plot orders must cover every annotation in your file.
+
 ### Generating Statistical Summaries
 
 Get comprehensive morphological statistics about each annotation:
@@ -62,20 +64,20 @@ HistoMap offers multiple visualization options:
 
 ```python
 # Plot annotations with default settings
-histo.plot_annotations()
+hm.plot_annotations(histo)
 
 # Customize fill and contour colors
-histo.plot_annotations(fill=True, contour="black")
+hm.plot_annotations(histo, fill=True, contour="black")
 
 # Specify custom colors for each annotation
-histo.plot_annotations(fill=["red", "blue", "green"], contour=["black", "black", "black"])
+hm.plot_annotations(histo, fill=["red", "blue", "green"], contour=["black", "black", "black"])
 ```
 
 #### 3D Visualization by Annotation Order
 
 ```python
 # Create a 3D plot with annotations at different z-levels
-histo.plot_annotation_order()
+hm.plot_annotation_order(histo)
 ```
 
 ### Controlling Annotation Order
@@ -87,7 +89,7 @@ The order in which annotations are plotted can be crucial for generating the fin
 histo.display_plot_order()
 
 # Change plot order (annotations listed first will be on top)
-histo.change_plot_order(["Tumor", "Stroma", "Immune cells"])
+histo.change_plot_order(["Tumor", "Stroma", "Immune_cells"])
 ```
 
 ### Compute overlap of annotation with spatial units
@@ -96,13 +98,13 @@ Compute the overlap between histological annotations and Visium spots:
 
 ```python
 # Compute overlap between annotations and spots
-histo.compute_overlap_annotation()
+histo.compute_annotation_overlap("all")
 
 # Visualize spots colored by their overlap with a specific annotation
-histo.plot_annotation_overlay("Tumor")
+hm.plot_annotation_overlay(histo, "Tumor")
 
 # Find spots that overlap with two different annotations
-histo.plot_combined_annotation_overlap("Tumor", "Immune cells")
+hm.plot_combined_annotation_overlap(histo, "Tumor", "Immune_cells")
 ```
 
 ### Generate the annotation map 
@@ -110,9 +112,9 @@ histo.plot_combined_annotation_overlap("Tumor", "Immune cells")
 Once overlaps are computed and positivity threshold set, we can generate the final annotation map
 
 ```python
-histomap.generate_annotation_map(annotate_all=True)  
+histo.generate_annotation_map(annotate_all=True)  
 
-hm.plot_annotation_map(histomap, resolution='lowres') 
+hm.plot_annotation_map(histo, resolution='lowres') 
 ```
 
 ## Advanced Usage
@@ -126,7 +128,7 @@ You can customize the colors used for annotations to make your visualizations ma
 annotation_colors = {
     "Tumor": "#E41A1C",
     "Stroma": "#377EB8",
-    "Immune cells": "#4DAF4A"
+    "Immune_cells": "#4DAF4A"
 }
 
 # Use a color list matching the annotation order
@@ -134,7 +136,7 @@ annotations = histo.data_exploded['Annotation'].unique()
 color_list = [annotation_colors[ann] for ann in annotations]
 
 # Plot with custom colors
-histo.plot_annotations(fill=color_list, contour="black")
+hm.plot_annotations(histo, fill=color_list, contour="black")
 ```
 
 ### Exporting Results
@@ -145,14 +147,16 @@ summary = histo.generate_summary()
 summary.to_csv("annotation_summary.csv", index=False)
 
 # Save the figure
-fig, ax = plt.subplots(figsize=(10, 10))
-histo.plot_annotations()
-plt.savefig("annotations.png", dpi=300, bbox_inches="tight")
+hm.plot_annotations(histo, save="annotations.png")
 ```
+
+## Reproducing the manuscript figures
+
+The figure notebooks are in [`reproducibility/`](reproducibility/README.md). The annotation files are in [`data/`](data/README.md), with the sources of the public datasets and a list of what is not redistributed.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Citation
 

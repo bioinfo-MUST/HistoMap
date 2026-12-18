@@ -15,10 +15,7 @@ Each tutorial includes practical examples with sample data and explanations of k
    :caption: Tutorial Notebooks:
 
    ../notebooks/0_Input_and_QuPath_annotation.ipynb
-   ../notebooks/1_Tissue_detection.ipynb
-   ../notebooks/2_Mapping_annotations.ipynb
-   ../notebooks/3_Advanced_annotations.ipynb
-   ../notebooks/4_Segmentation.ipynb
+   ../notebooks/Mapping_annotations_tuto.ipynb
    ../notebooks/1_Tissue_detection_HD.ipynb
    ../notebooks/2_Mapping_annotations_HD.ipynb
    ../notebooks/3_Mapping_annotations_Xenium.ipynb
@@ -30,5 +27,5 @@ Getting Help
 If you encounter issues while following these tutorials, please:
 
 - Check the :ref:`API documentation <api>` for detailed function descriptions
-- Visit our `GitHub repository <https://github.com/Dantferno/HistoMapTx>`_ for the latest updates
+- Visit our `GitHub repository <https://github.com/must-bioinfo/HistoMap>`_ for the latest updates
 - Report bugs or ask questions in the GitHub issues section

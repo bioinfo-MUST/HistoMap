@@ -16,9 +16,10 @@ import rasterio
 import tifffile
 from rasterio.errors import RasterioIOError
 from shapely.affinity import rotate
+import shapely
 
 class HistoMap:
-    def __init__(self, file_name, visium_spatialdata, full_res_path, visium_type=None, bin_size=None, rotate_annotation=0):
+    def __init__(self, file_name, visium_spatialdata, full_res_path, visium_type=None, bin_size=None, rotate_annotation=0, mirror_annotation='original'):
         self.file_name = file_name
         self.visium_spatialdata = visium_spatialdata
 
@@ -44,15 +45,11 @@ class HistoMap:
         self._setup_plot_order()
         self.annotation_colors = self._setup_annotation_color()
                 
-        if rotate_annotation != 0:
-            self.data_exploded['geometry'] = self.data_exploded.geometry.apply(
-                lambda geom: rotate(
-                    geom,
-                    rotate_annotation,
-                    origin=(0, 0),
-                    use_radians=False
-                ) if geom is not None and not geom.is_empty else geom
-            )
+        # Apply geometric transformations
+        self._transform_annotations(
+            rotate_annotation,
+            mirror_annotation,
+        )
 
             
     def __str__(self):
@@ -80,7 +77,57 @@ class HistoMap:
         )
         
         return statement
-    
+
+    def _transform_annotations(self, rotation=0, mirror="original"):
+
+        mirror_factors = {
+            "original": (1, 1),
+            "horizontal": (-1, 1),
+            "vertical": (1, -1),
+        }
+
+        if mirror not in mirror_factors:
+            raise ValueError(
+                f"Invalid mirror option: {mirror}. "
+                f"Expected one of {list(mirror_factors)}."
+            )
+
+        if not isinstance(rotation, (int, float)):
+            raise TypeError("rotation must be an int or float.")
+
+        # Skip transformation if nothing needs to be changed
+        if rotation == 0 and mirror == "original":
+            return
+
+        xfact, yfact = mirror_factors[mirror]
+
+        def transform_geometry(geom):
+            if geom is None or geom.is_empty:
+                return geom
+
+            if rotation != 0:
+                geom = rotate(
+                    geom,
+                    rotation,
+                    origin=(0, 0),
+                    use_radians=False,
+                )
+
+            if mirror != "original":
+                geom = shapely.affinity.scale(
+                    geom,
+                    xfact=xfact,
+                    yfact=yfact,
+                    origin=(0, 0),
+                )
+
+            return geom
+
+        self.data_exploded["geometry"] = (
+            self.data_exploded.geometry.apply(transform_geometry)
+        )
+
+
     def _setup_annotation_color(self):
         """
         Creates a dataframe with columns 'annotation' and 'color' at object initialization.

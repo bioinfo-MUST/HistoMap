@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "histomaptx"
-version = "0.1.9"
+version = "0.1.12"
 description = "A Python library for analyzing histological annotations alongside spatial transcriptomics data"
 readme = "README.md"
 authors = [
